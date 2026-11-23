@@ -1,12 +1,14 @@
 
 import httpx
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
+from constants import API_KEY  # API Key stored in untracked file
+import datetime
 
-api_key="U6KXJTZC2E8VGH39PD7UMG4BZ"   # your API key
+api_key = API_KEY   # your API key
 
-city="Leeds"     # city location
-country="UK"     # country location
+city = "Leeds"     # city location
+country = "UK"     # country location
 
 elements = "include=days&elements=tempmax,tempmin,temp"   # request history of temperature data for Leeds
 
@@ -36,16 +38,24 @@ print(temp_data)
 # use pandas to convert data to  dataframe
 
 df = pd.DataFrame(temp_data)
+df['temp'] = (df['temp'] - 32) * 5/9
+df['tempmax'] = (df['tempmax'] - 32) * 5/9
+df['tempmin'] = (df['tempmin'] - 32) * 5/9
+
+print(df)
 
 # using matplotlib plot the 3 data sets: (tempmin,temp,tempmax) as line graphs
 
 df.plot()
+
+plt.xlabel("Day")
+plt.ylabel("Temperature")
 
 plt.show()
 
 # annotate the graph with axis labels
 
 # note that temperature is in Farenheit (F)
-# convert to Celcius before plotting 
+# convert to Celcius before plotting
 
-# using the documentation explore other data, eg. rainfall  
+# using the documentation explore other data, eg. rainfall

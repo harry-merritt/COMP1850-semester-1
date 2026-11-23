@@ -56,11 +56,11 @@ class Deck:
 
     def shuffle(self):
         """Shuffles this deck randomly."""
-        # NEEDS COMPLETING
+        random.shuffle(self.deck)
 
     def deal(self):
         """Removes top card from this deck and returns it."""
-        # NEEDS COMPLETING
+        return self.deck.pop(self.deck.index(random.choice(self.deck)))
 
     def __len__(self):
         return len(self.deck)
@@ -70,3 +70,8 @@ class Deck:
 
 
 # Implement a card game!
+deck = Deck()
+
+card = deck.deal()
+
+print(card)
